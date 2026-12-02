@@ -54,3 +54,17 @@ export function imagenValidator(maxMB: number): ValidatorFn {
     return archivo.size > maxMB * 1024 * 1024 ? { tamanoImagen: { maxMB } } : null;
   };
 }
+
+// Editar perfil: cambiar la contraseña es opcional.
+// Si se escribe una nueva, se exigen la contraseña actual y que la repetición coincida.
+export function cambioPasswordValidator(): ValidatorFn {
+  return (grupo: AbstractControl): ValidationErrors | null => {
+    const nueva = grupo.get('password')?.value;
+    if (!nueva) return null;
+
+    const errores: ValidationErrors = {};
+    if (!grupo.get('passwordActual')?.value) errores['faltaPasswordActual'] = true;
+    if (grupo.get('repetirPassword')?.value !== nueva) errores['clavesNoCoinciden'] = true;
+    return Object.keys(errores).length ? errores : null;
+  };
+}

@@ -1,0 +1,49 @@
+@if (auth.reingreso(); as motivo) {
+  <!-- No se cierra con Escape ni con un clic afuera: hay que volver a ingresar o cambiar de cuenta -->
+  <div class="fondo">
+    <div class="caja" role="alertdialog" aria-modal="true" aria-labelledby="expirada-titulo"
+         aria-describedby="expirada-texto">
+      <img class="ojo" src="logo-ojo.svg" alt="" />
+      <h2 id="expirada-titulo">{{ textos[motivo].titulo }}</h2>
+      <p id="expirada-texto">{{ textos[motivo].mensaje }}</p>
+
+      @if (auth.usuario(); as u) {
+        <div class="cuenta">
+          <img class="avatar" [src]="u.imagenPerfil" alt="" appImagenFallback />
+          <div>
+            <strong>{{ u.nombre }} {{ u.apellido }}</strong>
+            <span>&#64;{{ u.nombreUsuario }}</span>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="reingresar()" novalidate [attr.inert]="ingresando() ? '' : null">
+          <div class="campo" [class.invalido]="passwordInvalida()">
+            <label for="password-expirada">Contraseña</label>
+            <div class="password">
+              <input id="password-expirada" [type]="mostrarPassword() ? 'text' : 'password'"
+                     formControlName="password" autocomplete="current-password" />
+              <button type="button" class="ver" (click)="mostrarPassword.set(!mostrarPassword())">
+                {{ mostrarPassword() ? 'Ocultar' : 'Mostrar' }}
+              </button>
+            </div>
+            @if (passwordInvalida()) {
+              <p class="campo-error">Ingresá tu contraseña.</p>
+            }
+          </div>
+
+          @if (error()) {
+            <p class="alerta-error" role="alert">{{ error() }}</p>
+          }
+
+          <button type="submit" class="btn btn-primario btn-bloque" [disabled]="ingresando()">
+            {{ ingresando() ? 'Verificando…' : 'Iniciar sesión' }}
+          </button>
+        </form>
+      }
+
+      <button type="button" class="otra-cuenta" [disabled]="ingresando()" (click)="usarOtraCuenta()">
+        Ingresar con otra cuenta
+      </button>
+    </div>
+  </div>
+}

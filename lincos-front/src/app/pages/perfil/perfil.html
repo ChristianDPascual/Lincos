@@ -4,6 +4,9 @@
   <div class="estado">
     <p class="alerta-error" role="alert">{{ errorPerfil() }}</p>
   </div>
+} @else if (editando() && auth.usuario(); as propio) {
+  <!-- Edición del perfil propio (usuario o admin) -->
+  <app-editar-perfil [usuario]="propio" (guardado)="perfilActualizado($event)" (cancelado)="editando.set(false)" />
 } @else if (perfil(); as u) {
   <section class="perfil">
     <img class="foto" [src]="u.imagenPerfil" [alt]="'Foto de ' + u.nombreUsuario" appImagenFallback />
@@ -26,6 +29,10 @@
         }
         <div><dt>Miembro desde</dt><dd>{{ u.createdAt | date: "MMMM 'de' y" }}</dd></div>
       </dl>
+
+      @if (esPropio()) {
+        <button type="button" class="btn btn-secundario editar" (click)="editando.set(true)">Editar perfil</button>
+      }
     </div>
   </section>
 

@@ -1,10 +1,10 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { UsuariosService } from '../../services/usuarios';
 import { PublicacionesService } from '../../services/publicaciones';
-import { PerfilUsuario } from '../../models/usuario';
+import { PerfilUsuario, Usuario } from '../../models/usuario';
 import { Publicacion } from '../../models/publicacion';
 import { PublicacionCard } from '../../components/publicacion-card/publicacion-card';
 import { Comentarios } from '../../components/comentarios/comentarios';
@@ -12,18 +12,22 @@ import { Spinner } from '../../components/spinner/spinner';
 import { NombreCompletoPipe } from '../../pipes/nombre-completo-pipe';
 import { obtenerMensajeError } from '../../core/mensaje-error';
 import { ImagenFallback } from '../../directives/imagen-fallback';
+import { EditarPerfil } from '../../components/editar-perfil/editar-perfil';
+import { ModalService } from '../../services/modal';
 
 // Una sola página para los dos casos:
 // /perfil → mi perfil  |  /perfil/:nombreUsuario → perfil de otro usuario
 @Component({
-  imports: [DatePipe, PublicacionCard, Comentarios, Spinner, NombreCompletoPipe, ImagenFallback],
+  imports: [DatePipe, PublicacionCard, Comentarios, Spinner, NombreCompletoPipe, ImagenFallback, EditarPerfil],
   selector: 'app-perfil',
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
   private route = inject(ActivatedRoute);
-  private auth = inject(Auth);
+  private router = inject(Router);
+  private modal = inject(ModalService);
+  auth = inject(Auth); // público: el template le pasa el usuario logueado al formulario de edición
   private usuariosService = inject(UsuariosService);
   private publicacionesService = inject(PublicacionesService);
 
@@ -36,10 +40,27 @@ export class Perfil implements OnInit {
   error = signal<string | null>(null);
 
   esPropio = computed(() => this.perfil()?._id === this.auth.usuario()?._id);
+  editando = signal(false);
 
   ngOnInit() {
     // paramMap: si se pasa de un perfil a otro, el componente se reutiliza y vuelve a cargar
     this.route.paramMap.subscribe((params) => this.cargarPerfil(params.get('nombreUsuario')));
+  }
+
+  // ---------- Edición del perfil propio ----------
+
+  perfilActualizado(usuario: Usuario) {
+    this.auth.usuario.set(usuario); // la sesión (topbar, comentarios, etc.) toma los datos nuevos
+    this.perfil.set(usuario);
+    this.editando.set(false);
+    this.modal.informar('Perfil actualizado', 'Tus datos se guardaron correctamente.');
+
+    // Si estaba en /perfil/nombre-viejo, pasa a /perfil (el nombre de usuario pudo cambiar)
+    if (this.route.snapshot.paramMap.get('nombreUsuario')) {
+      this.router.navigate(['/perfil'], { replaceUrl: true });
+    } else {
+      this.cargarUltimas(); // las publicaciones muestran la foto y el nombre nuevos
+    }
   }
 
   reemplazar(actualizada: Publicacion) {
@@ -75,6 +96,7 @@ export class Perfil implements OnInit {
 
   private cargarPerfil(nombreUsuario: string | null) {
     const propio = this.auth.usuario();
+    this.editando.set(false);
     this.publicaciones.set([]);
     this.errorPerfil.set(null);
 

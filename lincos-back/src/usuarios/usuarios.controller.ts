@@ -1,10 +1,11 @@
 import {
   BadRequestException, Body, Controller, Delete, Get, HttpCode, HttpStatus,
-  Param, Post, UploadedFile, UseGuards, UseInterceptors,
+  Param, Post, Put, UploadedFile, UseGuards, UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { UsuariosService } from './usuarios.service';
 import { CreateUsuarioAdminDto } from './dto/create-usuario-admin.dto';
+import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { AuthGuard } from '../guards/auth/auth.guard';
 import { AdminGuard } from '../guards/admin/admin.guard';
 import { UsuarioActual } from '../auth/usuario-actual.decorator';
@@ -21,6 +22,18 @@ export class UsuariosController {
   @Get('perfil/:nombreUsuario')
   obtenerPerfil(@Param('nombreUsuario') nombreUsuario: string, @UsuarioActual() usuario: PayloadToken) {
     return this.usuariosService.obtenerPerfilPublico(nombreUsuario, usuario.sub);
+  }
+
+  // PUT /usuarios/perfil → 200 (cualquier usuario logueado, usuario o admin): edita SU propio perfil.
+  // El id sale del token, así nadie puede editar el perfil de otro. La foto es opcional.
+  @Put('perfil')
+  @UseInterceptors(FileInterceptor('imagenPerfil', opcionesImagen))
+  actualizarPerfil(
+    @Body() dto: UpdateUsuarioDto,
+    @UsuarioActual() usuario: PayloadToken,
+    @UploadedFile() imagen?: Express.Multer.File,
+  ) {
+    return this.usuariosService.actualizarPerfil(usuario.sub, dto, imagen);
   }
 
   // GET /usuarios → 200 (solo admin)

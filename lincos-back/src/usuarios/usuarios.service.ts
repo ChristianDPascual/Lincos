@@ -7,6 +7,7 @@ import { PasswordHasher } from '@nestjs/authentication';
 import { Usuario } from './entities/usuario.entity';
 import { VisitaPerfil } from './entities/visita-perfil.entity';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
+import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { FileService } from '../file/file.service';
 
 const EDAD_MINIMA = 14;
@@ -37,6 +38,53 @@ export class UsuariosService {
     const password = await this.passwordHasher.hash(dto.password);
 
     return this.crear({ ...dto, fechaNacimiento, password, imagenPerfil, perfil });
+  }
+
+  // ---------- Edición del perfil propio ----------
+
+  // Cambia solo los datos que llegan. La foto y la contraseña son opcionales.
+  async actualizarPerfil(id: string, dto: UpdateUsuarioDto, imagen?: Express.Multer.File) {
+    const usuario = await this.usuarioModel.findById(id);
+    if (!usuario || !usuario.habilitado) {
+      throw new NotFoundException('El usuario no existe');
+    }
+
+    const { passwordActual, password, fechaNacimiento, ...datos } = dto;
+    const cambios: Partial<Usuario> = { ...datos };
+
+    if (fechaNacimiento) {
+      const fecha = new Date(fechaNacimiento);
+      if (this.calcularEdad(fecha) < EDAD_MINIMA) {
+        throw new BadRequestException(`Tenés que tener al menos ${EDAD_MINIMA} años`);
+      }
+      cambios.fechaNacimiento = fecha;
+    }
+
+    // Para cambiar la contraseña se pide la actual (400 y no 401: la sesión sigue siendo válida)
+    if (password) {
+      if (!passwordActual || !(await this.passwordHasher.verify(passwordActual, usuario.password))) {
+        throw new BadRequestException('La contraseña actual es incorrecta');
+      }
+      cambios.password = await this.passwordHasher.hash(password);
+    }
+
+    // El correo y el usuario no pueden estar en uso por OTRA cuenta (la propia no cuenta)
+    await this.verificarDisponibilidad(datos.correo, datos.nombreUsuario, id);
+
+    // Al final, para no subir la foto si algo de lo anterior falla
+    if (imagen) {
+      cambios.imagenPerfil = await this.fileService.subirImagen(imagen, 'usuarios');
+    }
+
+    usuario.set(cambios);
+    try {
+      return await usuario.save(); // el toJSON del schema quita la contraseña de la respuesta
+    } catch (error: any) {
+      if (error?.code === 11000) {
+        throw new ConflictException('El correo o el nombre de usuario ya está registrado');
+      }
+      throw error;
+    }
   }
 
   // ---------- Administración (sprint 4) ----------
@@ -98,13 +146,19 @@ export class UsuariosService {
 
   // ---------- Auxiliares ----------
 
-  private async verificarDisponibilidad(correo: string, nombreUsuario: string) {
-    const correoNormalizado = correo.toLowerCase().trim();
-    const usuarioNormalizado = nombreUsuario.toLowerCase().trim();
+  // idExcluido: al editar un perfil, la propia cuenta no cuenta como "ocupada"
+  private async verificarDisponibilidad(correo?: string, nombreUsuario?: string, idExcluido?: string) {
+    const correoNormalizado = correo?.toLowerCase().trim();
+    const usuarioNormalizado = nombreUsuario?.toLowerCase().trim();
+
+    const condiciones: Record<string, string>[] = [];
+    if (correoNormalizado) condiciones.push({ correo: correoNormalizado });
+    if (usuarioNormalizado) condiciones.push({ nombreUsuario: usuarioNormalizado });
+    if (condiciones.length === 0) return;
 
     // find (no findOne): el correo y el usuario pueden pertenecer a cuentas distintas
     const existentes = await this.usuarioModel
-      .find({ $or: [{ correo: correoNormalizado }, { nombreUsuario: usuarioNormalizado }] })
+      .find({ $or: condiciones, ...(idExcluido ? { _id: { $ne: idExcluido } } : {}) })
       .select('correo nombreUsuario');
 
     const correoOcupado = existentes.some((u) => u.correo === correoNormalizado);

@@ -38,11 +38,12 @@ export class AuthController {
     return this.authService.autorizar(request.user.sub);
   }
 
-    // 200 con { token } nuevo; 401 si el token actual es inválido o venció
+  // 200 con { token } nuevo (vence 15 minutos después que el actual); 401 si el token es inválido o venció
   @Post('refrescar')
   @HttpCode(HttpStatus.OK)
   @UseGuards(AuthGuard)
   refrescar(@Req() request: Request & { user: PayloadToken }) {
-    return this.authService.refrescar(request.user.sub);
+    // request.user es el payload ya verificado por el guard: trae el exp del token actual
+    return this.authService.refrescar(request.user.sub, request.user.exp!);
   }
 }

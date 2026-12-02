@@ -1,0 +1,118 @@
+<section class="panel">
+  <div class="panel-cabecera">
+    <h1>Editar perfil</h1>
+  </div>
+
+  <form class="form" [formGroup]="form" (ngSubmit)="guardar()" novalidate
+        [attr.inert]="guardando() ? '' : null">
+    <!-- Foto: muestra la actual; al elegir otra, la vista previa -->
+    <div class="imagen">
+      <label for="imagenEditar" class="selector-imagen" [class.invalido]="mensajeError('imagenPerfil')">
+        <img [src]="vistaPrevia() ?? usuario().imagenPerfil" alt="Foto de perfil" appImagenFallback />
+        <span class="cambiar">Cambiar</span>
+      </label>
+      <input id="imagenEditar" type="file" accept="image/jpeg,image/png,image/webp"
+             (change)="seleccionarImagen($event)" hidden />
+      <div class="imagen-texto">
+        <strong>Foto de perfil</strong>
+        <span>Tocá la foto para cambiarla. JPG, PNG o WEBP, máximo 2 MB.</span>
+        @if (mensajeError('imagenPerfil'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+      </div>
+    </div>
+
+    <div class="fila">
+      <div class="campo" [class.invalido]="mensajeError('nombre')">
+        <label for="editarNombre">Nombre</label>
+        <input id="editarNombre" formControlName="nombre" autocomplete="given-name" />
+        @if (mensajeError('nombre'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+      </div>
+      <div class="campo" [class.invalido]="mensajeError('apellido')">
+        <label for="editarApellido">Apellido</label>
+        <input id="editarApellido" formControlName="apellido" autocomplete="family-name" />
+        @if (mensajeError('apellido'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+      </div>
+    </div>
+
+    <div class="fila">
+      <div class="campo" [class.invalido]="mensajeError('correo')">
+        <label for="editarCorreo">Correo</label>
+        <input id="editarCorreo" type="email" formControlName="correo" autocomplete="email" />
+        @if (mensajeError('correo'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+      </div>
+      <div class="campo" [class.invalido]="mensajeError('nombreUsuario')">
+        <label for="editarUsuario">Nombre de usuario</label>
+        <input id="editarUsuario" formControlName="nombreUsuario" autocomplete="username" />
+        @if (mensajeError('nombreUsuario'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+      </div>
+    </div>
+
+    <fieldset class="campo" formGroupName="fechaNacimiento" [class.invalido]="errorFecha()">
+      <legend>Fecha de nacimiento</legend>
+      <div class="selects">
+        <select formControlName="dia" aria-label="Día">
+          @for (dia of dias; track dia) { <option [value]="dia">{{ dia }}</option> }
+        </select>
+        <select formControlName="mes" aria-label="Mes">
+          @for (mes of meses; track mes; let i = $index) { <option [value]="i + 1">{{ mes }}</option> }
+        </select>
+        <select formControlName="anio" aria-label="Año">
+          @for (anio of anios; track anio) { <option [value]="anio">{{ anio }}</option> }
+        </select>
+      </div>
+      @if (errorFecha(); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+    </fieldset>
+
+    <div class="campo" [class.invalido]="mensajeError('descripcion')">
+      <label for="editarDescripcion">Descripción breve</label>
+      <textarea id="editarDescripcion" formControlName="descripcion" rows="3"></textarea>
+      <span class="contador">{{ form.controls.descripcion.value.length }}/200</span>
+      @if (mensajeError('descripcion'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+    </div>
+
+    <!-- Cambio de contraseña: opcional -->
+    <fieldset class="clave">
+      <legend>Cambiar contraseña <span>(opcional)</span></legend>
+
+      <div class="campo" [class.invalido]="faltaPasswordActual()">
+        <label for="passwordActual">Contraseña actual</label>
+        <input id="passwordActual" type="password" formControlName="passwordActual" autocomplete="current-password" />
+        @if (faltaPasswordActual()) { <p class="campo-error">Ingresá tu contraseña actual para cambiarla.</p> }
+      </div>
+
+      <div class="fila">
+        <div class="campo" [class.invalido]="mensajeError('password')">
+          <label for="passwordNueva">Nueva contraseña</label>
+          <input id="passwordNueva" type="password" formControlName="password" autocomplete="new-password" />
+          @if (form.controls.password.value) {
+            <ul class="requisitos" aria-label="Requisitos de la contraseña">
+              @for (requisito of requisitosPassword(); track requisito.texto) {
+                <li [class.cumple]="requisito.cumple">{{ requisito.cumple ? '✓' : '○' }} {{ requisito.texto }}</li>
+              }
+            </ul>
+          }
+          @if (mensajeError('password'); as mensaje) { <p class="campo-error">{{ mensaje }}</p> }
+        </div>
+        <div class="campo" [class.invalido]="clavesNoCoinciden()">
+          <label for="passwordRepetir">Repetir nueva contraseña</label>
+          <input id="passwordRepetir" type="password" formControlName="repetirPassword" autocomplete="new-password" />
+          @if (clavesNoCoinciden()) { <p class="campo-error">Las contraseñas no coinciden.</p> }
+        </div>
+      </div>
+    </fieldset>
+
+    @if (error()) {
+      <p class="alerta-error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="botones">
+      <button type="button" class="btn btn-secundario" (click)="cancelado.emit()">Cancelar</button>
+      <button type="submit" class="btn btn-primario" [disabled]="guardando() || form.pristine">
+        Guardar cambios
+      </button>
+    </div>
+  </form>
+</section>
+
+@if (guardando()) {
+  <app-spinner [pantallaCompleta]="true" [tamano]="120" mensaje="Guardando cambios..." />
+}

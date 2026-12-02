@@ -22,6 +22,8 @@ h1 { margin: 0; font-size: 1.6rem; font-weight: 600; }
 dt { font-size: .75rem; color: var(--texto-secundario); }
 dd { margin: 0; font-weight: 500; overflow-wrap: break-word; word-break: break-word; }
 
+.editar { margin-top: 1.25rem; }
+
 .subtitulo { margin: 2rem 0 1rem; font-size: 1.2rem; font-weight: 600; }
 .lista { display: flex; flex-direction: column; gap: 1.75rem; }
 .bloque { display: flex; flex-direction: column; gap: .5rem; }

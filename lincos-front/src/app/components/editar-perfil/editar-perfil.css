@@ -1,0 +1,50 @@
+.panel {
+  padding: 1.5rem 1.25rem;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.panel-cabecera h1 { margin: 0 0 1.25rem; font-size: 1.4rem; font-weight: 600; }
+
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.fila { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+/* Foto actual con el texto "Cambiar" encima */
+.imagen { display: flex; align-items: center; gap: 1rem; }
+.selector-imagen {
+  position: relative; width: 96px; height: 96px; flex-shrink: 0; border-radius: 50%; overflow: hidden; cursor: pointer;
+  border: 2px solid var(--teal); transition: border-color .15s;
+}
+.selector-imagen:hover { border-color: var(--turquesa); }
+.selector-imagen.invalido { border-color: var(--error); }
+.selector-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.cambiar {
+  position: absolute; inset: auto 0 0 0; padding: .25rem 0; text-align: center;
+  background: rgba(0, 0, 0, .7); color: var(--turquesa); font-size: .72rem; font-weight: 600;
+}
+.imagen-texto { display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; color: var(--texto-secundario); }
+.imagen-texto strong { color: var(--texto); font-weight: 500; }
+
+textarea { resize: vertical; min-height: 84px; }
+.contador { align-self: flex-end; margin-top: -.2rem; font-size: .75rem; color: var(--texto-secundario); }
+
+.selects { display: grid; grid-template-columns: 1fr 1.6fr 1.2fr; gap: .6rem; }
+
+.clave {
+  display: flex; flex-direction: column; gap: 1rem; margin: 0; padding: 1rem;
+  border: 1px solid var(--borde); border-radius: 10px;
+}
+.clave legend { padding: 0 .4rem; font-size: .9rem; font-weight: 500; }
+.clave legend span { font-weight: 400; color: var(--texto-secundario); }
+
+.requisitos {
+  list-style: none; margin: .1rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: .25rem 1rem;
+  font-size: .78rem; color: var(--texto-secundario);
+}
+.requisitos li.cumple { color: var(--verde-claro); }
+
+.botones { display: flex; justify-content: flex-end; gap: .6rem; }
+
+@media (min-width: 600px) {
+  .panel { padding: 2rem; }
+  .fila { grid-template-columns: 1fr 1fr; }
+}

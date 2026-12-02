@@ -9,6 +9,7 @@ import { UsuarioDocument } from '../usuarios/entities/usuario.entity';
 import { LoginDto } from './dto/login.dto';
 import { PayloadToken } from './payload-token';
 import { Ingreso } from './entities/ingreso.entity';
+import { DURACION_TOKEN } from './duracion-token';
 
 const MENSAJE_DESHABILITADO = 'Tu cuenta está deshabilitada. Contactá a un administrador.';
 
@@ -58,23 +59,31 @@ export class AuthService {
     return usuario;
   }
 
-  // POST /auth/refrescar: mismas validaciones que autorizar y un token nuevo de 15 min
-  async refrescar(idUsuario: string) {
+  // POST /auth/refrescar: mismas validaciones que autorizar y un token nuevo que vence
+  // 15 minutos DESPUÉS del vencimiento actual (no desde ahora): si vencía a las 12:00
+  // y se extiende a las 11:59, el nuevo vence a las 12:15
+  async refrescar(idUsuario: string, vencimientoActual: number) {
     const usuario = await this.autorizar(idUsuario); // si fue deshabilitado, no se renueva
-    return { token: await this.generarToken(usuario) };
+    return { token: await this.generarToken(usuario, vencimientoActual + DURACION_TOKEN) };
   }
 
   private async armarRespuesta(usuario: UsuarioDocument) {
     return { token: await this.generarToken(usuario), usuario };
   }
 
-  private generarToken(usuario: UsuarioDocument): Promise<string> {
+  // vence: momento exacto de vencimiento (en segundos). Sin él, se usan los 15 minutos del JwtModule
+  private generarToken(usuario: UsuarioDocument, vence?: number): Promise<string> {
     // Se arma un payload nuevo: el token anterior trae iat y exp, que no se pueden reutilizar
     const payload: PayloadToken = {
       sub: usuario._id.toString(),
       nombreUsuario: usuario.nombreUsuario,
       perfil: usuario.perfil,
     };
-    return this.jwtService.signAsync(payload);
+    if (!vence) {
+      return this.jwtService.signAsync(payload);
+    }
+    // expiresIn se mide desde ahora: los segundos que faltan hasta "vence"
+    const ahora = Math.floor(Date.now() / 1000);
+    return this.jwtService.signAsync(payload, { expiresIn: vence - ahora });
   }
 }

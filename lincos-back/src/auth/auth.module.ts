@@ -5,6 +5,7 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsuariosModule } from '../usuarios/usuarios.module';
 import { Ingreso, IngresoSchema } from './entities/ingreso.entity';
+import { DURACION_TOKEN } from './duracion-token';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { Ingreso, IngresoSchema } from './entities/ingreso.entity';
       global: true, // el guard de otros módulos también va a poder verificar tokens
       useFactory: () => ({
         secret: process.env.JWT_SECRET,
-        signOptions: { expiresIn: 60 * 3 }, // 15 minutos (en segundos)
+        signOptions: { expiresIn: DURACION_TOKEN }, // 15 minutos
       }),
     }),
   ],

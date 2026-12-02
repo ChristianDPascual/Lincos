@@ -1,7 +1,10 @@
 <!-- Con un modal abierto, el resto de la app queda bloqueada (clics y teclado) -->
-<div [attr.inert]="modal.actual() ? '' : null">
+<div [attr.inert]="modal.actual() || auth.reingreso() ? '' : null">
   <router-outlet />
 </div>
 
 <!-- Un único modal para toda la app -->
 <app-modal />
+
+<!-- Se abre ante un 401 (token vencido) o si se cerró la sesión en otra pestaña: permite volver a ingresar sin salir de la página -->
+<app-sesion-expirada />

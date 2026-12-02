@@ -14,6 +14,11 @@ export class UsuariosService {
     return this.http.get<PerfilUsuario>(`${this.url}/perfil/${nombreUsuario}`);
   }
 
+  // Edita el perfil del usuario logueado (FormData: los datos y, si cambió, la foto)
+  actualizarPerfil(datos: FormData): Observable<Usuario> {
+    return this.http.put<Usuario>(`${this.url}/perfil`, datos);
+  }
+
   // ---------- Administración (solo admin) ----------
 
   listar(): Observable<Usuario[]> {
