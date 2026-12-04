@@ -1,0 +1,1362 @@
+{
+  "info": {
+    "_postman_id": "76709481-3e30-49a2-8ff3-549d56868f93",
+    "name": "Lincos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28613732"
+  },
+  "item": [
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Login-admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"usuario\": \"cpascual\", \"password\": \"Test123.\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver-perfil-admin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/usuarios/perfil/drossrotzank",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios",
+                "perfil",
+                "drossrotzank"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar-usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/usuarios/perfil/drossrotzank",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios",
+                "perfil",
+                "drossrotzank"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alta-admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nombre",
+                  "value": "Juan",
+                  "type": "text"
+                },
+                {
+                  "key": "apellido",
+                  "value": "Gomez",
+                  "type": "text"
+                },
+                {
+                  "key": "correo",
+                  "value": "admin2@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "nombreUsuario",
+                  "value": "jgomez",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Test123.",
+                  "type": "text"
+                },
+                {
+                  "key": "fechaNacimiento",
+                  "value": "1995-05-20",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Investigador de misterios",
+                  "type": "text"
+                },
+                {
+                  "key": "imagenPerfil",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/chris/Desktop/lincos/admin2.jpg"
+                  ]
+                },
+                {
+                  "key": "perfil",
+                  "value": "administrador",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alta-usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nombre",
+                  "value": "Martu",
+                  "type": "text"
+                },
+                {
+                  "key": "apellido",
+                  "value": "Pascual",
+                  "type": "text"
+                },
+                {
+                  "key": "correo",
+                  "value": "usuario5@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "nombreUsuario",
+                  "value": "mpascual",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Test123.",
+                  "type": "text"
+                },
+                {
+                  "key": "fechaNacimiento",
+                  "value": "1995-05-20",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Ser peludo de 4 patas",
+                  "type": "text"
+                },
+                {
+                  "key": "imagenPerfil",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/chris/Desktop/lincos/9f0cd3c2-237e-46ae-8b28-5687ceb4cf49.jpg"
+                  ]
+                },
+                {
+                  "key": "perfil",
+                  "value": "usuario",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deshabilitar-usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://localhost:3000/usuarios/6b04c7f9bc3aaf2775984119",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios",
+                "6b04c7f9bc3aaf2775984119"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Habilitar-usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://localhost:3000/usuarios/6b04c7f9bc3aaf2775984119/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "usuarios",
+                "6b04c7f9bc3aaf2775984119",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login-usuario-deshabilitado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"usuario\": \"mpascual\", \"password\": \"Test123.\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deshabilitar-publicación",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6b048372bc3aaf2775984108",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6b048372bc3aaf2775984108"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Comentarios",
+      "item": [
+        {
+          "name": "Listar-comentarios",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjAzZDY4NmYxNTAyNjI1NTI1NjFiNWEiLCJub21icmVVc3VhcmlvIjoidGhlZHVuZGllIiwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NTQ1ODgyNSwiZXhwIjoxNzk1NDU5NzI1fQ.01A1jsEHtedhkNqdkq51WpyL7Po6knh0M6Jr3OEhY70",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6b048372bc3aaf2775984108/comentarios?offset=0&limit=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6b048372bc3aaf2775984108",
+                "comentarios"
+              ],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar-comentario",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4200/publicaciones/6afa21dc4eaa880876640684/comentarios/6afab1e45cbce71f41d3aa2e",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4200",
+              "path": [
+                "publicaciones",
+                "6afa21dc4eaa880876640684",
+                "comentarios",
+                "6afab1e45cbce71f41d3aa2e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar-comentario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/comentarios/6afab1e45cbce71f41d3aa2e",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "comentarios",
+                "6afab1e45cbce71f41d3aa2e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Comentar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"mensaje\": \"Interesante. ¿Hay fotos?\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6afa21dc4eaa880876640684/comentarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6afa21dc4eaa880876640684",
+                "comentarios"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Estadisticas",
+      "item": [
+        {
+          "name": "Publicaciones-por-usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/estadisticas/publicaciones-por-usuario?desde=2026-11-22&hasta=2026-11-25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "estadisticas",
+                "publicaciones-por-usuario"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-22"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Comentarios-por-dia",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/estadisticas/comentarios-por-dia?desde=2026-11-23&hasta=2026-11-25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "estadisticas",
+                "comentarios-por-dia"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-23"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ingresos-por-dia",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/estadisticas/ingresos-por-usuario?desde=2026-11-23&hasta=2026-11-25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "estadisticas",
+                "ingresos-por-usuario"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-23"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vistas-pefil-por-dia",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/estadisticas/visitas-por-perfil?desde=2026-11-23&hasta=2026-11-25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "estadisticas",
+                "visitas-por-perfil"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-23"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-25"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MeGusta-por-dia",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjAzZDkyMmYxNTAyNjI1NTI1NjFiNWUiLCJub21icmVVc3VhcmlvIjoiZHJvc3Nyb3R6YW5rIiwicGVyZmlsIjoiYWRtaW5pc3RyYWRvciIsImlhdCI6MTc5NTQ5Mjg4MCwiZXhwIjoxNzk1NDkzNzgwfQ.tESjbI7AzM-P7z39pgpzA-JqOp07MORAG0a0dcFrGA4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/estadisticas/me-gusta-por-dia?desde=2026-11-23&hasta=2026-11-25",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "estadisticas",
+                "me-gusta-por-dia"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-11-23"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-11-25"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Publicaciones",
+      "item": [
+        {
+          "name": "Obtener-una-publicación-eliminada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6afaa6615cbce71f41d3aa23",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6afaa6615cbce71f41d3aa23"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener-una-publicación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6afa3a201993328145a35ab8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6afa3a201993328145a35ab8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Quitar-me-gusta",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWZhYTg2MTVjYmNlNzFmNDFkM2FhMjQiLCJub21icmVVc3VhcmlvIjoiYXNhbGVzIiwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NDgxMzUyOCwiZXhwIjoxNzk0ODEzNzA4fQ.2qnWMggsG3f64eKLityObIXlDdRlMB2MVROQkkqHNcs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6af9f6044eaa88087664067f/me-gusta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6af9f6044eaa88087664067f",
+                "me-gusta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Borrar-publicación-usuario1",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6b048372bc3aaf2775984108",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6b048372bc3aaf2775984108"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dar-me-gusta",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWZhYTg2MTVjYmNlNzFmNDFkM2FhMjQiLCJub21icmVVc3VhcmlvIjoiYXNhbGVzIiwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NDgxMzUyOCwiZXhwIjoxNzk0ODEzNzA4fQ.2qnWMggsG3f64eKLityObIXlDdRlMB2MVROQkkqHNcs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/publicaciones/6af9f6044eaa88087664067f/me-gusta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones",
+                "6af9f6044eaa88087664067f",
+                "me-gusta"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar3-publicaciones-de-un-usuario",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWYyYjI4MTMzMTZjNTY5NzA2ZTg3Y2EiLCJub21icmVVc3VhcmlvIjoiY3Bhc2N1YWwiLCJwZXJmaWwiOiJ1c3VhcmlvIiwiaWF0IjoxNzk0ODEyODcwLCJleHAiOjE3OTQ4MTMwNTB9.mu5_S1zolteiwNBs3Aodt2ONO6hD90Gtz2cT_-xt6TM",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones?usuario={{idUsuario}}&limit=3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ],
+              "query": [
+                {
+                  "key": "usuario",
+                  "value": "{{idUsuario}}",
+                  "description": "6af2b2813316c569706e87ca"
+                },
+                {
+                  "key": "limit",
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Saltear-2-y-listar-2-publicaciones",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWZhYTg2MTVjYmNlNzFmNDFkM2FhMjQiLCJub21icmVVc3VhcmlvIjoiYXNhbGVzIiwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NDgxMjM4MiwiZXhwIjoxNzk0ODEyNTYyfQ.COhYTyzOLl0pYmrak17Aimt4jQfWor2q7OJTmDES5Ts",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones?offset=0&limit=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar-2-publicaciones",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWZhYTg2MTVjYmNlNzFmNDFkM2FhMjQiLCJub21icmVVc3VhcmlvIjoiYXNhbGVzIiwicGVyZmlsIjoidXN1YXJpbyIsImlhdCI6MTc5NDgxMjM4MiwiZXhwIjoxNzk0ODEyNTYyfQ.COhYTyzOLl0pYmrak17Aimt4jQfWor2q7OJTmDES5Ts",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones?offset=0&limit=2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar-MeGusta",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWYyYjI4MTMzMTZjNTY5NzA2ZTg3Y2EiLCJub21icmVVc3VhcmlvIjoiY3Bhc2N1YWwiLCJwZXJmaWwiOiJ1c3VhcmlvIiwiaWF0IjoxNzk0ODExNTQ3LCJleHAiOjE3OTQ4MTE3Mjd9.9yV5Ba9WT4UzrnauMeudIXEqV4P5pMRclC4fDBkNsCQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones?orden=meGusta",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "meGusta"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar-por-fecha",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWYyYjI4MTMzMTZjNTY5NzA2ZTg3Y2EiLCJub21icmVVc3VhcmlvIjoiY3Bhc2N1YWwiLCJwZXJmaWwiOiJ1c3VhcmlvIiwiaWF0IjoxNzk0ODExNTQ3LCJleHAiOjE3OTQ4MTE3Mjd9.9yV5Ba9WT4UzrnauMeudIXEqV4P5pMRclC4fDBkNsCQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/publicaciones?orden=fecha&offset=0&limit=10",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ],
+              "query": [
+                {
+                  "key": "orden",
+                  "value": "fecha"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alta",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWYyYjI4MTMzMTZjNTY5NzA2ZTg3Y2EiLCJub21icmVVc3VhcmlvIjoiY3Bhc2N1YWwiLCJwZXJmaWwiOiJ1c3VhcmlvIiwiaWF0IjoxNzk0NzY2NDU2LCJleHAiOjE3OTQ3NjY2MzZ9.PTUk54jnMimWtRk6vxrrjzCpNOHJ2dNDsPEj9D3c4A4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "titulo",
+                  "value": "Aeropuertos parados",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Los aeropuertos que estuvieron parados en todas partes del mundo fue porque aterrizó un ovni",
+                  "type": "text"
+                },
+                {
+                  "key": "imagen",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/chris/Desktop/bqhes.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/publicaciones",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "publicaciones"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sesiones",
+      "item": [
+        {
+          "name": "Refrescar-token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YWYyYjI4MTMzMTZjNTY5NzA2ZTg3Y2EiLCJub21icmVVc3VhcmlvIjoiY3Bhc2N1YWwiLCJwZXJmaWwiOiJ1c3VhcmlvIiwiaWF0IjoxNzk0ODEzOTMzLCJleHAiOjE3OTQ4MTQxMTN9.85OsJVIGuOxvCAdhNyDmBagYZPb1B9vB2XiDZ-UeDNI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/refrescar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "refrescar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Autorizar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/auth/autorizar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "autorizar"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Registro",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "nombre",
+                  "value": "Christian",
+                  "type": "text"
+                },
+                {
+                  "key": "apellido",
+                  "value": "Pascual",
+                  "type": "text"
+                },
+                {
+                  "key": "correo",
+                  "value": "cdpascual123@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "nombreUsuario",
+                  "value": "cpascual",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Test123.",
+                  "type": "text"
+                },
+                {
+                  "key": "fechaNacimiento",
+                  "value": "1995-05-20",
+                  "type": "text"
+                },
+                {
+                  "key": "descripcion",
+                  "value": "Investigador de misterios",
+                  "type": "text"
+                },
+                {
+                  "key": "imagenPerfil",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/chris/Desktop/jovvz5x8rxve1.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/registro",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "registro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login-email-usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"usuario\": \"cpascual\", \"password\": \"Test123.\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login-nickname-usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"usuario\": \"cpascual\", \"password\": \"Test123.\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login-adicional-usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"usuario\": \"cpascual\", \"password\": \"Test123.\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ver-perfil-usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4200/perfil/cpascual",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4200",
+              "path": [
+                "perfil",
+                "cpascual"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
