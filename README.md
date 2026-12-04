@@ -41,10 +41,6 @@ El objetivo es que los usuarios puedan plantear hip처tesis, compartir informaci�
 |---|---|
 | ![Aviso de vencimiento de la sesi처n](docs/capturas/aviso-sesion.png) | ![Modal de sesi처n expirada](docs/capturas/sesion-expirada.png) |
 
-| Login | Versi처n m처vil |
-|---|---|
-| ![Login](docs/capturas/login.png) | ![Versi처n m처vil](docs/capturas/movil.png) |
-
 ## LINCOS
 
 ### Concepto visual
